@@ -51,6 +51,9 @@ function initScrollReveal() {
     return;
   }
 
+  // Keep all content visible if the browser cannot provide the observer.
+  if (!('IntersectionObserver' in window)) return;
+
   const observerOptions = {
     root: null,
     rootMargin: '0px 0px -50px 0px',
@@ -61,13 +64,12 @@ function initScrollReveal() {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('reveal');
-      } else {
-        // Remove the class when out of view so it can re-animate when scrolled to again
-        entry.target.classList.remove('reveal');
+        revealObserver.unobserve(entry.target);
       }
     });
   }, observerOptions);
 
+  document.documentElement.classList.add('reveal-enabled');
   revealElements.forEach((el) => revealObserver.observe(el));
 }
 

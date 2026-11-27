@@ -183,22 +183,23 @@ body {
   display: block;
 }
 
-/* Content Sections & Scroll Reveal Animation */
-.content-section,
-.section-divider,
-.contact-form {
+/* Hide reveal targets only after JavaScript confirms the observer is available. */
+html.reveal-enabled .content-section:not(#about):not(.reveal),
+html.reveal-enabled .section-divider:not(.reveal),
+html.reveal-enabled .contact-form:not(.reveal) {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  transform: translateY(20px);
 }
 
-/* First section (#about) and revealed elements */
-.content-section:first-of-type,
-#about,
-.content-section.reveal,
-.section-divider.reveal,
-.contact-form.reveal {
+html.reveal-enabled .content-section,
+html.reveal-enabled .section-divider,
+html.reveal-enabled .contact-form {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+html.reveal-enabled .content-section.reveal,
+html.reveal-enabled .section-divider.reveal,
+html.reveal-enabled .contact-form.reveal {
   opacity: 1;
   transform: translateY(0);
 }
