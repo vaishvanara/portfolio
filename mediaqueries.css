@@ -1,0 +1,196 @@
+/* ==========================================================================
+   Media Queries & Responsive Design (mediaqueries.css)
+   ========================================================================== */
+
+/* Large Desktop Adjustments */
+@media (max-width: 1280px) {
+  :root {
+    --content-padding-x: 64px; /* ~0.75 inch padding on mid desktop */
+    --sidebar-width: 260px;
+  }
+}
+
+/* Tablet & Mobile Screens (Break at 992px) */
+@media (max-width: 991px) {
+  :root {
+    --sidebar-width: 0px;
+    --content-padding-x: 28px;
+    --content-padding-y: 40px;
+    --section-spacing: 40px;
+  }
+
+  .layout-wrapper {
+    flex-direction: column;
+  }
+
+  /* Persistent Top Header / Sidebar on Mobile */
+  .sidebar,
+  #sidebar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+    padding: 14px 18px;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 100;
+    background-color: var(--bg-sidebar);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sidebar-header {
+    margin-bottom: 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .sidebar-name {
+    font-size: 1.35rem;
+    margin-bottom: 0;
+  }
+
+  .sidebar-title {
+    font-size: 0.8125rem;
+  }
+
+  /* Responsive Navigation Bar for Mobile */
+  #sidebar .sidebar-nav,
+  .sidebar-nav {
+    overflow: visible;
+    width: 100%;
+    margin: 4px 0 0 0;
+    padding: 0;
+  }
+
+  #sidebar .sidebar-nav ul,
+  .sidebar-nav ul {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 6px 8px !important;
+    white-space: normal !important;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #sidebar .sidebar-nav li,
+  .sidebar-nav li {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+  }
+
+  #sidebar .sidebar-nav .nav-link,
+  .nav-link {
+    padding: 6px 12px;
+    font-size: 0.8125rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    background-color: var(--bg-muted);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+  }
+
+  #sidebar .sidebar-nav .nav-link:hover,
+  #sidebar .sidebar-nav .nav-link.active {
+    background-color: var(--accent-light);
+    color: var(--accent-color);
+    font-weight: 600;
+  }
+
+  .nav-indicator {
+    display: none;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  /* Main Content Body */
+  .main-content {
+    margin-left: 0;
+    max-width: 100%;
+    padding: var(--content-padding-y) var(--content-padding-x);
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .intro-paragraph {
+    font-size: 1.05rem;
+  }
+
+  /* Project Cards on Mobile */
+  .project-card {
+    padding: 20px;
+  }
+
+  .project-image-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .project-title {
+    font-size: 1.25rem;
+  }
+
+  /* Contact Form 1-column on mobile */
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .contact-form {
+    padding: 20px;
+  }
+
+  /* Experience & Skills Items */
+  .experience-item,
+  .skill-card {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .item-icon-container {
+    width: 38px;
+    height: 38px;
+  }
+
+  .item-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Small Mobile Phones (Break at 480px) */
+@media (max-width: 480px) {
+  :root {
+    --content-padding-x: 20px;
+    --content-padding-y: 32px;
+  }
+
+  .sidebar-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .sidebar-name {
+    font-size: 1.35rem;
+  }
+
+  .back-to-top-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+  }
+}
